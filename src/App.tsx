@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useMemo, useState } from 'react'
 import { Search, ShoppingBag, Menu, X, Plus, Minus, ArrowRight, ShieldCheck, Truck, Repeat2, Headphones, ChevronDown, SlidersHorizontal, CheckCircle2 } from 'lucide-react'
 import { categories, products, type Product } from './data'
@@ -113,4 +114,96 @@ export default function App() {
     </aside></div>}
     {selected&&<div className="overlay modal-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><div className="product-modal"><button className="modal-close icon-btn" onClick={()=>setSelected(null)}><X/></button><img src={selected.image} alt={selected.name}/><div className="modal-content"><small className="product-brand">{selected.brand} · {selected.sku}</small><h3>{selected.name}</h3><p>{selected.description}</p><div className="modal-price">{money(selected.price)} <small>/ {selected.pack}</small></div><div className="spec-list">{Object.entries(selected.specs).map(([k,v])=><div key={k}><span>{k}</span><b>{v}</b></div>)}</div><button className="primary-btn full" disabled={!selected.inStock||selected.price===0} onClick={()=>{add(selected);setSelected(null)}}>{selected.inStock&&selected.price>0?'Add to cart':'Not available for ordering'} <ArrowRight size={16}/></button></div></div></div>}
   </div>
+=======
+import { useEffect, useState } from 'react'
+import { PageRoute } from './types'
+import { CMSProvider } from './cmsStore'
+import { Layout } from './components/Layout'
+import {
+  HomePage,
+  AboutPage,
+  ServicesPage,
+  BlogPage,
+  CareersPage,
+  ContactPage,
+  ClientsPage,
+  TestimonialsPage,
+  FAQsPage,
+  LegalPage,
+} from './components/Pages'
+import Admin from './Admin'
+
+const VALID_ROUTES: PageRoute[] = [
+  '/',
+  '/about',
+  '/services',
+  '/blog',
+  '/careers',
+  '/contact',
+  '/clients',
+  '/testimonials',
+  '/faqs',
+  '/legal',
+  '/admin',
+]
+
+function parseRoute(): PageRoute {
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  if (VALID_ROUTES.includes(path as PageRoute)) {
+    return path as PageRoute
+  }
+  const hash = window.location.hash.replace(/^#/, '') || '/'
+  if (VALID_ROUTES.includes(hash as PageRoute)) {
+    return hash as PageRoute
+  }
+  return '/'
+}
+
+function RouterView() {
+  const [route, setRoute] = useState<PageRoute>(parseRoute)
+
+  useEffect(() => {
+    const onPop = () => setRoute(parseRoute())
+    window.addEventListener('popstate', onPop)
+    window.addEventListener('hashchange', onPop)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('hashchange', onPop)
+    }
+  }, [])
+
+  const navigate = (next: PageRoute) => {
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, '', next)
+    }
+    setRoute(next)
+  }
+
+  if (route === '/admin') {
+    return <Admin />
+  }
+
+  return (
+    <Layout currentRoute={route} onNavigate={navigate}>
+      {route === '/' && <HomePage onNavigate={navigate} />}
+      {route === '/about' && <AboutPage />}
+      {route === '/services' && <ServicesPage />}
+      {route === '/blog' && <BlogPage />}
+      {route === '/careers' && <CareersPage />}
+      {route === '/contact' && <ContactPage />}
+      {route === '/clients' && <ClientsPage />}
+      {route === '/testimonials' && <TestimonialsPage />}
+      {route === '/faqs' && <FAQsPage />}
+      {route === '/legal' && <LegalPage />}
+    </Layout>
+  )
+}
+
+export default function App() {
+  return (
+    <CMSProvider>
+      <RouterView />
+    </CMSProvider>
+  )
+>>>>>>> bb8bd2d (All the required changes are done)
 }

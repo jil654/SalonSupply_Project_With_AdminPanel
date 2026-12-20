@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+<<<<<<< HEAD
     "build": "tsc -b && vite build",
+=======
+    "build": "node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
+>>>>>>> bb8bd2d (All the required changes are done)
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,8 +24,11 @@
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.7.2",
     "vite": "^6.0.5"
+<<<<<<< HEAD
   },
   "allowScripts": {
     "esbuild@0.25.12": true
+=======
+>>>>>>> bb8bd2d (All the required changes are done)
   }
 }

@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
+<<<<<<< HEAD
 import Admin from './Admin'
 import './styles.css'
 
@@ -8,4 +9,12 @@ const Page = window.location.pathname.replace(/\/$/, '') === '/admin' ? Admin : 
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><Page /></React.StrictMode>,
+=======
+import './styles.css'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+>>>>>>> bb8bd2d (All the required changes are done)
 )
